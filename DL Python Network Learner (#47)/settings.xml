@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config xmlns="http://www.knime.org/2008/09/XMLConfig" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.knime.org/2008/09/XMLConfig http://www.knime.org/XMLConfig_2008_09.xsd" key="settings.xml">
+    <entry key="node_file" type="xstring" value="settings.xml"/>
+    <config key="flow_stack"/>
+    <config key="internal_node_subsettings">
+        <entry key="memory_policy" type="xstring" value="CacheSmallInMemory"/>
+    </config>
+    <config key="model">
+        <entry key="sourceCode" type="xstring" value="%%00010import numpy as np%%00010%%00010from keras.optimizers import Adam%%00010from keras.callbacks import EarlyStopping%%00010%%00010# Modelo del Creator%%00010output_network = input_network%%00010%%00010# Separar entradas y objetivo%%00010X = input_table.drop(columns=[&quot;y&quot;]).values.astype(np.float32)%%00010y = input_table[&quot;y&quot;].values.astype(np.float32)%%00010%%00010# Validaciones%%00010assert X.shape[1] == 782, (%%00010    &quot;Se esperaban 782 características, se recibieron {}&quot;.format(X.shape[1])%%00010)%%00010assert np.isfinite(X).all(), &quot;X contiene valores inválidos&quot;%%00010assert np.isfinite(y).all(), &quot;y contiene valores inválidos&quot;%%00010%%00010print(&quot;X:&quot;, X.shape)%%00010print(&quot;y:&quot;, y.shape)%%00010%%00010# Compilar red neuronal%%00010output_network.compile(%%00010    optimizer=Adam(lr=0.001),%%00010    loss=&quot;mean_squared_error&quot;,%%00010    metrics=[&quot;mae&quot;]%%00010)%%00010%%00010# Detención temprana%%00010early_stopping = EarlyStopping(%%00010    monitor=&quot;val_loss&quot;,%%00010    patience=10,%%00010    restore_best_weights=True%%00010)%%00010%%00010# Entrenamiento%%00010history = output_network.fit(%%00010    X,%%00010    y,%%00010    epochs=100,%%00010    batch_size=32,%%00010    validation_split=0.1,%%00010    shuffle=True,%%00010    callbacks=[early_stopping],%%00010    verbose=1%%00010)%%00010%%00010# Resultados%%00010train_losses = history.history[&quot;loss&quot;]%%00010val_losses = history.history[&quot;val_loss&quot;]%%00010%%00010best_epoch = int(np.argmin(val_losses)) + 1%%00010%%00010print(&quot;\n=== RESULTADOS ===&quot;)%%00010print(&quot;Épocas ejecutadas:&quot;, len(train_losses))%%00010print(&quot;Mejor época:&quot;, best_epoch)%%00010print(&quot;Mejor MSE validación:&quot;, min(val_losses))%%00010print(&quot;Último MSE validación:&quot;, val_losses[-1])%%00010%%00010# Evaluar los pesos restaurados%%00010# Sobre los datos suministrados al entrenamiento%%00010results = output_network.evaluate(%%00010    X,%%00010    y,%%00010    batch_size=32,%%00010    verbose=0%%00010)%%00010%%00010print(&quot;MSE global con pesos restaurados:&quot;, results[0])%%00010print(&quot;MAE global con pesos restaurados:&quot;, results[1])%%00010"/>
+        <entry key="rowLimit" type="xint" value="1000"/>
+        <entry key="convertMissingToPython" type="xboolean" value="false"/>
+        <entry key="convertMissingFromPython" type="xboolean" value="false"/>
+        <entry key="sentinelOption" type="xstring" value="MIN_VAL"/>
+        <entry key="sentinelValue" type="xint" value="0"/>
+        <entry key="chunkSize" type="xint" value="500000"/>
+        <entry key="python3_command" type="xstring" value=""/>
+    </config>
+    <entry key="customDescription" type="xstring" isnull="true" value=""/>
+    <entry key="state" type="xstring" value="EXECUTED"/>
+    <entry key="factory" type="xstring" value="org.knime.dl.python.base.node.learner.DLPythonLearnerNodeFactory"/>
+    <entry key="node-name" type="xstring" value="DL Python Network Learner"/>
+    <entry key="node-bundle-name" type="xstring" value="KNIME Deep Learning - Python Backend"/>
+    <entry key="node-bundle-symbolic-name" type="xstring" value="org.knime.dl.python"/>
+    <entry key="node-bundle-vendor" type="xstring" value="KNIME AG, Zurich, Switzerland"/>
+    <entry key="node-bundle-version" type="xstring" value="5.12.1.v202611051102"/>
+    <entry key="node-feature-name" type="xstring" value="KNIME Deep Learning - Keras Integration"/>
+    <entry key="node-feature-symbolic-name" type="xstring" value="org.knime.features.dl.keras.feature.group"/>
+    <entry key="node-feature-vendor" type="xstring" value="KNIME AG, Zurich, Switzerland"/>
+    <entry key="node-feature-version" type="xstring" value="5.12.1.v202611051102"/>
+    <config key="factory_settings"/>
+    <entry key="name" type="xstring" value="DL Python Network Learner"/>
+    <entry key="hasContent" type="xboolean" value="true"/>
+    <entry key="isInactive" type="xboolean" value="false"/>
+    <config key="ports">
+        <config key="port_1">
+            <entry key="index" type="xint" value="1"/>
+            <entry key="port_spec_class" type="xstring" value="org.knime.dl.keras.base.portobjects.DLKerasNetworkPortObjectSpec"/>
+            <entry key="port_object_class" type="xstring" value="org.knime.dl.keras.base.portobjects.DLKerasNetworkPortObject"/>
+            <entry key="port_object_summary" type="xstring" value="Keras Deep Learning Network, Output Shape(s): [1]"/>
+            <entry key="port_spec_location" type="xstring" value="spec/spec.zip"/>
+            <entry key="port_object_location" type="xstring" value="object/portobject.zip"/>
+            <entry key="port_dir_location" type="xstring" value="port_1"/>
+        </config>
+    </config>
+    <config key="filestores">
+        <entry key="file_store_location" type="xstring" value="filestore"/>
+        <entry key="file_store_id" type="xstring" value="536616b2-bca2-483a-aa6b-e24c4e240d0a"/>
+    </config>
+</config>
