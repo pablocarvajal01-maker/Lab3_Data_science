@@ -1,0 +1,200 @@
+[Event "?"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Ajedrez_nuevo/models/modelo_ajedrez_pro.h5"]
+[Black "aleatorio"]
+[Result "1-0"]
+
+1. h4 g5 2. Rh2 f6 3. Nh3 Nc6 4. hxg5 e5 5. e4 a5 6. a3 a4 7. f4 h6 8. Ra2 Bg7 9. Be2 Ra6 10. f5 Kf7 11. Nc3 Ra8 12. d4 h5 13. Kf2 Ke8 14. Bg4 Nce7 15. Nd5 b6 16. Nxc7+ Kf7 17. Ne6 h4 18. Bh5+ Rxh5 19. b3 Qc7 20. g4 exd4 21. Nc5 Bb7 22. Kf1 Qe5 23. Rb2 Rxg5 24. Kf2 Qxh2+ 25. Ke1 Nh6 26. Be3 Qxc2 27. Bd2 Nxg4 28. Nd3 Nc8 29. Ke2 Bc6 30. bxa4 Qc1 31. Qc2 Ra5 32. Bb4 Raxf5 33. Bd2 Na7 34. Qc4+ Kf8 35. Rc2 Ke7 36. exf5 Qd1+ 37. Kxd1 Bh8 38. Ke2 d5 39. Qxd4 Bb7 40. Qg1 Ne3 41. Kxe3 Kd6 42. Bc3 Rg7 43. Ndf4 Kc5 44. Be5# 1-0
+
+[Event "?"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "aleatorio"]
+[Black "Ajedrez_nuevo/models/modelo_ajedrez_pro.h5"]
+[Result "1/2-1/2"]
+
+1. d4 e5 2. Nd2 b5 3. Ne4 Na6 4. Bf4 Qh4 5. c3 Bb4 6. b3 Bc5 7. Nf3 Qd8 8. Qc2 c6 9. Nxe5 Qe7 10. g4 Kf8 11. Nd6 Ba3 12. Qc1 Bb4 13. Be3 h6 14. Nxc8 g5 15. cxb4 Rb8 16. f4 Nxb4 17. Ng6+ fxg6 18. Bd2 Rxc8 19. d5 Nxd5 20. e3 Rh7 21. h3 Rh8 22. Be2 Qd8 23. Bb4+ Qe7 24. Qc5 Nxb4 25. O-O Nxa2 26. Rf2 Nc1 27. Ra6 b4 28. e4 Rb8 29. Qb6 c5 30. Ra1 Rb7 31. Ba6 c4 32. fxg5+ Qf7 33. Kh2 cxb3 34. Rd2 Rb8 35. Kg3 hxg5 36. Rb2 Rh6 37. Qc7 Rb6 38. Rd2 Re6 39. Qc2 Qf3+ 40. Kh2 Qf7 41. Qc3 Rxe4 42. Ra5 Re5 43. Ra4 Qf3 44. Qxb3 Nd3 45. Qb1 b3 46. Ra5 Re2+ 47. Rxe2 b2 48. Qh1 b1=B 49. Rf5+ gxf5 50. Qd1 f4 51. Kg1 d6 52. Rb2 Re6 53. Qd2 Nc1 54. Qxc1 Qg2+ 55. Rxg2 Bg6 56. Bb7 Bh5 57. Qb2 Nh6 58. Bc6 Nf7 59. Qf6 f3 60. h4 Re7 61. Kf1 Re2 62. Ba4 fxg2+ 63. Kxe2 g1=N+ 64. Kd3 Bg6+ 65. Kd2 Bh5 66. Qf3 Bg6 67. Be8 Bc2 68. Qf4 Ba4 69. Qf3 Kxe8 70. hxg5 Ne2 71. Qf2 Nd8 72. Qh4 Bc2 73. Qh2 Kf8 74. Kxe2 Bd1+ 75. Kf2 Ba4 76. Kg1 Bd1 77. Qf2+ Ke8 78. Qg2 Nc6 79. Qe2+ Bxe2 80. g6 Kd7 81. g7 Ke6 82. Kh2 Nd8 83. g8=R Bb5 84. g5 d5 85. g6 a6 86. Kh1 Be2 87. Re8+ Kd7 88. Re3 Bb5 89. g7 Bc6 90. Rg3 Ke6 91. Kg2 Bb7 92. Rg5 Nf7 93. g8=Q d4+ 94. Rd5 d3 95. Qg5 Nd8 96. Kg3 a5 97. Qf4 Bc8 98. Qd2 Bb7 99. Qxd3 Bc6 100. Qa3 Ba4 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Ajedrez_nuevo/models/modelo_ajedrez_pro.h5"]
+[Black "aleatorio"]
+[Result "1-0"]
+
+1. c3 e5 2. d3 d6 3. h3 c6 4. e4 d5 5. Ke2 Bg4+ 6. Kd2 Ne7 7. d4 b5 8. Bxb5 Be2 9. Na3 h5 10. Rb1 Rh7 11. f4 Nf5 12. b4 a6 13. Ba4 Qd6 14. c4 f6 15. Ke1 Qd7 16. c5 Ke7 17. Rb2 Nd6 18. Rh2 Rh6 19. Qb3 Ke6 20. Nc2 Qf7 21. a3 Nd7 22. Kd2 Bd3 23. Kd1 Be7 24. Bd2 Nxc5 25. Ra2 Rh7 26. Nf3 Ne8 27. Bc3 Rh6 28. h4 Bd6 29. Nd2 Nd7 30. Rb2 Bb8 31. Rb1 Bc7 32. b5 Nb8 33. b6 Qe7 34. Ne1 Rg6 35. Nxd3 Rg4 36. Bb5 Qxa3 37. Ba4 Qe7 38. Bb5 Rg5 39. Ne1 Kf7 40. hxg5 exd4 41. g6+ Kxg6 42. Ba4 Bd6 43. Rb2 Kh6 44. Qc2 Qf8 45. Qb3 Qh8 46. Nd3 Be7 47. Ke2 Ba3 48. Kf1 Be7 49. Ke2 Kh7 50. Kf1 Kg8 51. Rb1 Ra7 52. f5 Kh7 53. Rd1 Bd8 54. Rb1 dxe4 55. Rxh5# 1-0
+
+[Event "?"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "aleatorio"]
+[Black "Ajedrez_nuevo/models/modelo_ajedrez_pro.h5"]
+[Result "0-1"]
+
+1. f3 d5 2. f4 Bh3 3. f5 b5 4. g4 b4 5. Nxh3 Kd7 6. Nc3 Nh6 7. Ng5 c6 8. Bh3 Kc7 9. Nf3 Na6 10. Bf1 Qe8 11. e4 dxe4 12. Nb1 Kd7 13. Ke2 Qd8 14. h4 exf3+ 15. Ke1 Qb6 16. d4 Qxd4 17. Qe2 f2+ 18. Qxf2 Qf6 19. a4 Rb8 20. Nd2 Rc8 21. Kd1 Rb8 22. Nc4 b3 23. Bf4 Ra8 24. Kc1 Kc8 25. Bc7 Kxc7 26. Bd3 Rc8 27. Rb1 Nc5 28. Qg1 Ng8 29. Qd1 h6 30. Qe1 Ne6 31. Qd1 Nf4 32. Nb6 Ra8 33. Ra1 Rc8 34. Qg1 a6 35. Bc4 Rb8 36. Rh3 Nd3+ 37. Kd2 e6 38. Kd1 e5 39. Bxf7 Bb4 40. Bh5 Rf8 41. Qg2 a5 42. Qh2 Bc3 43. Ra2 bxa2 44. Be8 c5 45. Re3 c4 46. Rxd3 Bd4 47. Nd7 Qb6 48. Bf7 a1=R+ 49. Ke2 h5 50. b3 Rh7 51. Rxd4 Rh8 52. g5 Qd6 53. Qg1 exd4 54. Nb6 Qe7+ 55. Qe3 Qxe3# 0-1
+
+[Event "?"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Ajedrez_nuevo/models/modelo_ajedrez_pro.h5"]
+[Black "aleatorio"]
+[Result "1-0"]
+
+1. h3 Na6 2. d3 d5 3. f4 f6 4. Kf2 Kf7 5. Nd2 Ke6 6. e3 Kf7 7. b3 Kg6 8. Rh2 Qd6 9. Be2 Qc6 10. f5+ Bxf5 11. Nc4 dxc4 12. bxc4 Qb6 13. c5 h5 14. Ba3 Rb8 15. Bf3 Bd7 16. c6 Kf5 17. Be4+ Ke5 18. Bf5 Qa5 19. c3 Rh7 20. c4 Qa4 21. Bc5 bxc6 22. Rh1 Nxc5 23. Ne2 Re8 24. Rf1 Kd6 25. a3 Ne6 26. Kg3 h4+ 27. Kh2 Ng5 28. Nf4 Bc8 29. Bxc8 Ne4 30. Rf2 Nd2 31. Bd7 Qa5 32. Rf1 Qd5 33. Qh5 Rh6 34. Rae1 Qxg2+ 35. Nxg2 a6 36. Rd1 Nf3+ 37. Kh1 g5 38. c5+ Kxc5 39. d4+ Kc4 40. Qxf3 Rg6 41. Rf2 Bh6 42. Qg4 Rd8 43. Kh2 Rc8 44. d5+ Kb5 45. Qb4# 1-0
+
+[Event "?"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "aleatorio"]
+[Black "Ajedrez_nuevo/models/modelo_ajedrez_pro.h5"]
+[Result "1/2-1/2"]
+
+1. a4 h6 2. f3 Na6 3. Ra2 c6 4. Na3 b5 5. e4 Bb7 6. Bxb5 Rh7 7. Ra1 d5 8. b3 dxe4 9. Kf2 Qd7 10. c4 Nc5 11. g4 Na6 12. Kf1 Nc5 13. Qc2 f6 14. Nh3 Kd8 15. Qb2 Rh8 16. Nf4 Nd3 17. Qb1 f5 18. Nxd3 Qxd3+ 19. Qxd3+ Ke8 20. h3 Kf7 21. Qe3 Ke6 22. d4 f4 23. Ke2 fxe3 24. f4 Nf6 25. Nb1 c5 26. Rf1 Nxg4 27. Bd7+ Kxd7 28. Na3 cxd4 29. Nb1 Kc7 30. Nc3 e6 31. h4 g5 32. Nd1 Rd8 33. Rg1 Ra8 34. Nf2 exf2 35. Rxg4 a5 36. c5 Bc8 37. h5 Rb8 38. Bb2 e3 39. Rg3 Kd7 40. Rag1 Rb4 41. Rf1 Rb8 42. Kf3 d3 43. Rxf2 Rxb3 44. Rh3 Bb7+ 45. Kxe3 Rb5 46. Re2 Rb3 47. Rg2 Rxb2 48. c6+ Ke8 49. Rxb2 Ba6 50. Rhh2 Bb7 51. Rxb7 Kd8 52. Kxd3 Ke8 53. Rc7 Bd6 54. Rh1 Rf8 55. Rh7 Bb8 56. Ra1 Bc7 57. Kc4 Kd8 58. Rh8 Kc8 59. fxg5 Bf4 60. g6 Kc7 61. Rg8 Be5 62. Rg7+ Kxc6 63. Rg1 Bd4 64. Re7 Kd6 65. Rh7 Ke5 66. Rb7 Ke4 67. Ra7 Ke5 68. Rf1 Rd8 69. Rf8 Rxf8 70. Rg7 Ke4 71. Rh7 Ke5 72. Ra7 Kf6 73. Rg7 Ke5 74. Kb3 Ke4 75. Re7 e5 76. Rg7 Be3 77. Kc2 Kd4 78. Rh7 Ke4 79. Rb7 Kd4 80. Rb2 Ke4 81. g7 Kd4 82. g8=B Ke4 83. Kd1 Bd4 84. Rd2 Be3 85. Rd7 Bd4 86. Kc1 Be3+ 87. Kb1 Rb8+ 88. Ka1 Rf8 89. Bd5+ Kd4 90. Rb7 e4 91. Bb3 Rf1+ 92. Ka2 Rh1 93. Rh7 Ke5 94. Rh8 Rxh5 95. Rg8 Bf2 96. Rg5+ Rxg5 97. Kb1 Rg1+ 98. Ka2 Ra1+ 99. Kxa1 Bh4 100. Ba2 Bd8 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Ajedrez_nuevo/models/modelo_ajedrez_pro.h5"]
+[Black "aleatorio"]
+[Result "1-0"]
+
+1. Nc3 b6 2. h4 e5 3. e4 Qf6 4. Ke2 Qxf2+ 5. Kxf2 Nf6 6. a3 Bd6 7. Nce2 Nh5 8. Nh3 g6 9. b3 Ng7 10. Ke1 Kd8 11. a4 Na6 12. Ra2 Rb8 13. Ba3 f5 14. Bb4 c6 15. exf5 c5 16. Bc3 Nb4 17. g3 h5 18. d3 Nxd3+ 19. cxd3 Rb7 20. Ra1 Ne8 21. d4 Nc7 22. Ra2 exd4 23. f6 Ne8 24. Rc2 Rc7 25. g4 Bb7 26. g5 Rc8 27. Rh2 Bc7 28. Nef4 Rh7 29. Nd3 a6 30. Be2 Re7 31. Ra2 Rh7 32. Nhf4 a5 33. Kd2 Ba8 34. Qc2 Nd6 35. Bg4 Ne4+ 36. Ke2 Nxc3+ 37. Kd2 Ne4+ 38. Ke2 Bb8 39. Bh3 Be5 40. Rb2 Rh6 41. Qc4 Rh7 42. Ne6+ Ke8 43. Nexc5 Bg3 44. Qg8# 1-0
+
+[Event "?"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "aleatorio"]
+[Black "Ajedrez_nuevo/models/modelo_ajedrez_pro.h5"]
+[Result "1/2-1/2"]
+
+1. Na3 a6 2. h4 b6 3. Nh3 c6 4. g3 Nh6 5. e4 Ra7 6. d4 b5 7. Qe2 Qb6 8. Rh2 Kd8 9. Bg5 Rb7 10. Bc1 c5 11. f4 Nc6 12. Nb1 Rb8 13. Qd2 Qa5 14. Be2 Qxa2 15. Nf2 Bb7 16. Bd1 cxd4 17. Qc3 d3 18. Qc5 d5 19. Nh3 Kc8 20. Rxa2 Ra8 21. Qb6 dxe4 22. Qxc6+ Kd8 23. Qc8+ Kxc8 24. Ng5 Rg8 25. Kd2 f6 26. Be2 Rb8 27. c3 Kd8 28. Bd1 Nf5 29. c4 Nh6 30. Re2 Kc8 31. Rxe4 Kc7 32. f5 bxc4 33. Ra4 Ra8 34. Nf3 Rb8 35. g4 Bc8 36. Raxc4+ Kd7 37. Rc5 Rb3 38. Rc2 Nxg4 39. Rf4 Nh6 40. Ng1 Bb7 41. Ke3 Ke8 42. Rf3 Kf7 43. Be2 Bc8 44. Rc5 Rc3 45. Nd2 Rb3 46. Bxd3 Rh8 47. Rc2 Rg8 48. Rf1 Rh8 49. Ne4 Rg8 50. Kd4 Rh8 51. Rd1 Bb7 52. Ng5+ fxg5 53. Rcd2 Ng4 54. Re1 h6 55. Rf1 Bc6 56. Re1 Rh7 57. h5 Nh2 58. Rdd1 e6 59. f6 g4 60. Rd2 e5+ 61. Kc4 Bb7 62. Be2 Rh8 63. Rd5 Nf3 64. Bd3 g6 65. Nxf3 g5 66. Nxe5+ Ke6 67. Nc6+ Kf7 68. Bd2 Kxf6 69. Rb5 Kf7 70. Rb4 Kf6 71. Ne5 Ke7 72. Re3 Kf6 73. Bf1 g3 74. Rbxb3 g2 75. Re2 a5 76. Bc1 g1=B 77. Re1 Ke7 78. Bxg5+ Ke6 79. Bd8 Ba7 80. Rd3 Bb8 81. Rh3 Ba3 82. Nc6+ Kf7 83. Kd4 Rf8 84. Bc4+ Kg7 85. Bc7 Bxc7 86. Rg1+ Kf6 87. Re3 Bxb2+ 88. Rc3 Bh2 89. Nb8 Rxb8 90. Ke3 Bg3 91. Rh1 Bh4 92. Kf4 Rf8 93. Bd3 Bxc3 94. Re1 Bd4 95. Bf5 Bc6 96. Be6 Bhf2 97. Bh3 Rf7 98. Re8 Kg7+ 99. Bf5 Rf8 100. Re3 Kf7 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Ajedrez_nuevo/models/modelo_ajedrez_pro.h5"]
+[Black "aleatorio"]
+[Result "1/2-1/2"]
+
+1. a4 f6 2. e4 d5 3. Ra3 Na6 4. Be2 Bd7 5. f4 g6 6. h3 Bh6 7. Kf2 Be6 8. f5 Bc8 9. Bb5+ Kf8 10. Rh2 Bd7 11. g3 Bf4 12. b4 Bg5 13. Qe1 c5 14. Ke2 cxb4 15. fxg6 Bc6 16. Bb2 Bxb5+ 17. c4 Bxd2 18. Nxd2 h5 19. Bd4 b3 20. Nxb3 e5 21. Bxa7 Qb6 22. Nc5 Bc6 23. Qf2 Qa5 24. Rb3 d4 25. Ra3 Bxa4 26. g4 Nxc5 27. Nf3 Nh6 28. Kf1 Kg7 29. Nxd4 h4 30. Ke2 Qb5 31. Ne6+ Nxe6 32. Kf3 Nc7 33. Bd4 Rad8 34. Qg3 Qc5 35. Ke2 b6 36. Kd2 Rxd4+ 37. Ke2 Nf5 38. Qe3 Ne7 39. Qg3 Bd7 40. Qe3 Be8 41. Ra8 Rd6 42. Kf2 Ncd5 43. Qd4 Ba4 44. Kf1 b5 45. Rd8 Qc6 46. Rc8 f5 47. exf5 Rh7 48. gxh7 Nxf5 49. h8=Q+ Kg6 50. Qa7 Qb6 51. Rc7 Qxa7 52. Rc8 Qg1+ 53. Ke2 Qb6 54. Ra8 Qa6 55. Rh1 Rd7 56. Re1 Nb6 57. Rd8 Ng7 58. Ra8 Nxc4 59. Rd8 Qe6 60. Rf1 Na3 61. Qxg7+ Kxg7 62. Ke3 Bd1 63. g5 Rxd8 64. Rf3 Qc4 65. Rf1 Rb8 66. Rxd1 Qc8 67. Rf1 Rb7 68. g6 Qa8 69. Ke2 Qa6 70. Ke3 Nb1 71. Ke4 Kh6 72. Rf6 Re7 73. Rf1 Rc7 74. Rxb1 Qa5 75. Rf1 Qa2 76. Ke3 Kxg6 77. Ke4 Qa6 78. Ke3 Qb6+ 79. Ke4 Qc6+ 80. Ke3 Kh6 81. Ke2 Qd6 82. Ke3 Qa6 83. Ke4 Rc6 84. Kxe5 Qb7 85. Kf5 Rc8 86. Rf3 Rc1 87. Ke6 Qd7+ 88. Kf6 Rc4 89. Ra3 Rc2 90. Ra8 Rc5 91. Ra3 Qc7 92. Ra8 Rh5 93. Ra3 Qa7 94. Re3 Qb7 95. Ra3 Qd7 96. Ra2 Qc6+ 97. Ke7 Kh7 98. Rf2 Qg6 99. Rh2 Re5+ 100. Kf8 Kh6 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "aleatorio"]
+[Black "Ajedrez_nuevo/models/modelo_ajedrez_pro.h5"]
+[Result "0-1"]
+
+1. f4 d5 2. e3 Nf6 3. Nh3 Ng8 4. d3 Kd7 5. d4 c6 6. Qd3 Na6 7. Rg1 Rb8 8. Qd2 g5 9. Qc3 Kc7 10. Ke2 Qd7 11. Qa5+ b6 12. a4 bxa5 13. Ke1 f6 14. Kf2 Nh6 15. Bd3 Rg8 16. Rf1 Rh8 17. g3 Rb3 18. Kf3 c5 19. Nd2 Ng4 20. c4 Bh6 21. Nxb3 Rf8 22. f5 dxc4 23. Ng1 e6 24. e4 cxd3 25. Ne2 c4 26. Ra2 Nxh2+ 27. Kg2 Nxf1 28. Kf2 Kb6 29. Nf4 Kc7 30. Nd5+ exd5 31. Nc5 dxe4 32. Nxa6+ Kc6 33. Nb8+ Kc7 34. Bxg5 Qb5 35. b4 fxg5 36. Kg1 Bxf5 37. Na6+ Kc8 38. bxa5 Nxg3 39. Rb2 Qd7 40. Kh2 Bg6 41. Rb6 d2 42. Nc7 d1=R 43. Rb3 Kd8 44. a6 Ke7 45. Rf3 Bh5 46. Rf2 Rg1 47. Rf4 Rd1 48. Ne8 Rg1 49. Nd6 Ke6 50. Rxe4+ Kf6 51. Re3 Ra1 52. Re5 Bg7 53. Re7 h6 54. Nxc4 Rd8 55. Ne5 Rf8 56. Nc4 Rd8 57. a5 Rg1 58. d5 Bf8 59. Na3 Qxd5 60. Rf7+ Qxf7 61. Kxg1 Qb3 62. Nb1 Bg6 63. Nc3 Rd1+ 64. Kg2 Ke6 65. Kh3 Be7 66. Kg4 Bd8 67. Nb5 Bf5# 0-1
+
+[Event "?"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Ajedrez_nuevo/models/modelo_ajedrez_entrenado.h5"]
+[Black "aleatorio"]
+[Result "1/2-1/2"]
+
+1. h4 g5 2. Rh2 f6 3. d4 Nc6 4. Rh3 h5 5. Nc3 Nh6 6. hxg5 Ng4 7. gxf6 Bg7 8. fxg7 Nh2 9. gxh8=Q+ Kf7 10. Be3 e6 11. Rxh2 e5 12. Rh3 Nb8 13. Qxe5 Qg5 14. Bxg5 Na6 15. Qd5+ Kg6 16. f4 Rb8 17. Qd3+ Kg7 18. e3 c6 19. f5 b6 20. Qe2 b5 21. Kd1 c5 22. Rh4 Bb7 23. Qxb7 Nb4 24. Qe4 Rb6 25. g3 c4 26. Rh1 Rh6 27. Bxh6+ Kxh6 28. Bg2 Kg7 29. Nb1 Nd3 30. cxd3 Kh8 31. dxc4 Kg8 32. cxb5 Kh8 33. Kc2 Kg8 34. b4 a6 35. d5 Kg7 36. Bf3 Kf6 37. Bxh5 Kg7 38. Nd2 a5 39. d6 Kh7 40. Re1 Kh6 41. Nb1 axb4 42. Bf7+ Kg7 43. a3 Kf6 44. axb4 Kg7 45. Rh6 Kxh6 46. Bc4 Kh7 47. Rd1 Kg7 48. Re1 Kh7 49. Rd1 Kh8 50. Re1 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "aleatorio"]
+[Black "Ajedrez_nuevo/models/modelo_ajedrez_entrenado.h5"]
+[Result "0-1"]
+
+1. d4 e5 2. Nd2 b5 3. e3 Ba6 4. Ngf3 Bb4 5. Bxb5 Bxd2+ 6. Bxd2 Qh4 7. Ke2 Bxb5+ 8. Ke1 Ba6 9. g4 c5 10. Qe2 Bxe2 11. c4 Bxc4 12. b4 Qxg4 13. b5 Qxf3 14. e4 Qxh1# 0-1
+
+[Event "?"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Ajedrez_nuevo/models/modelo_ajedrez_entrenado.h5"]
+[Black "aleatorio"]
+[Result "1-0"]
+
+1. c3 e5 2. d3 d6 3. c4 a5 4. Nc3 Be6 5. d4 Bf5 6. dxe5 Bd7 7. Qxd6 f5 8. Qxf8+ Kxf8 9. Nf3 Nf6 10. Bf4 g5 11. exf6 Qxf6 12. Nxg5 Qa6 13. Ne6+ Ke7 14. Rd1 Qb6 15. Nxc7 Kf7 16. Rxd7+ Kg6 17. Nxa8 Qa6 18. Nc7 b5 19. Nxa6 b4 20. Nxb8 a4 21. Kd2 a3 22. Kc1 Rxb8 23. Bxb8 Kf6 24. Bf4 axb2+ 25. Kxb2 h5 26. Kc2 b3+ 27. axb3 Kg6 28. Rb7 Kf6 29. b4 h4 30. Nd5+ Ke6 31. Re7# 1-0
+
+[Event "?"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "aleatorio"]
+[Black "Ajedrez_nuevo/models/modelo_ajedrez_entrenado.h5"]
+[Result "0-1"]
+
+1. f3 d5 2. f4 Bh3 3. b3 Bxg2 4. h4 Bxh1 5. Nh3 Be4 6. a3 Bxc2 7. Nf2 Bxd1 8. Bb2 Bxe2 9. d3 Bxf1 10. d4 Bb5 11. Ra2 Ba4 12. Nd1 Bxb3 13. Ke2 Bxa2 14. f5 Bxb1 15. Kd2 Bxf5 16. Ke3 e5 17. Kd2 Bg6 18. Ne3 Nc6 19. h5 Nxd4 20. Nd1 c6 21. Bc1 Qf6 22. hxg6 Qxg6 23. Nf2 Rb8 24. Kd1 Qh5+ 25. Ke1 Qe2# 0-1
+
+[Event "?"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Ajedrez_nuevo/models/modelo_ajedrez_entrenado.h5"]
+[Black "aleatorio"]
+[Result "1-0"]
+
+1. h3 Na6 2. d3 d5 3. e4 dxe4 4. dxe4 b5 5. Qd5 Bf5 6. Qxf5 b4 7. Qd5 h5 8. Qxa8 c5 9. Bb5# 1-0
+
+[Event "?"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "aleatorio"]
+[Black "Ajedrez_nuevo/models/modelo_ajedrez_entrenado.h5"]
+[Result "1/2-1/2"]
+
+1. a4 h6 2. f3 Na6 3. Nh3 e5 4. g3 Nf6 5. c3 Bc5 6. Rg1 Bxg1 7. b3 d5 8. d3 Bxh3 9. Bg5 hxg5 10. d4 Bxd4 11. Bg2 Bxg2 12. b4 Nxb4 13. cxd4 Rxh2 14. e4 Nc6 15. Qd2 Bxf3 16. Kf1 Rxd2 17. Ra2 Rxa2 18. a5 Bxe4 19. dxe5 Nxe5 20. Na3 Nc6 21. Ke1 Rxa3 22. Kf2 Rxg3 23. a6 bxa6 24. Kf1 Ke7 25. Ke2 Qe8 26. Kd1 Ra3 27. Ke2 Ng8 28. Kd2 Kf6 29. Ke1 Qe6 30. Kd1 Ke5 31. Kd2 g4 32. Ke2 f6 33. Kd1 Nge7 34. Ke1 Nf5 35. Kf2 Rc8 36. Ke2 Rd8 37. Kf2 Rc8 38. Ke2 Rd8 39. Ke1 Rc8 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Ajedrez_nuevo/models/modelo_ajedrez_entrenado.h5"]
+[Black "aleatorio"]
+[Result "1-0"]
+
+1. Nc3 b6 2. h4 e5 3. e3 Ne7 4. d4 a5 5. dxe5 Ng6 6. Qd5 Qe7 7. Qxa8 Qe6 8. Qxa5 Ke7 9. e4 c6 10. Nf3 bxa5 11. h5 Kd8 12. hxg6 Qh3 13. gxh3 Bb7 14. e6 Bd6 15. Bf4 Ke7 16. gxh7 Rxh7 17. Bxd6+ Kf6 18. Bf4 c5 19. exd7 Rh5 20. O-O-O g6 21. Bc4 Bxe4 22. Nxe4+ Kf5 23. d8=Q f6 24. Qd3 Rh7 25. Rhe1 Rxh3 26. Ng3+ Kxf4 27. Qe4# 1-0
+
+[Event "?"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "aleatorio"]
+[Black "Ajedrez_nuevo/models/modelo_ajedrez_entrenado.h5"]
+[Result "0-1"]
+
+1. Na3 a6 2. h4 b6 3. g4 d5 4. c3 c5 5. Nb1 Nf6 6. Rh3 Nbd7 7. Qb3 e5 8. Qa3 Bd6 9. Qa4 O-O 10. c4 Nxg4 11. Re3 Nxe3 12. Qc2 Nxc2+ 13. Kd1 Nxa1 14. h5 Nc2 15. d4 exd4 16. Bh6 Rb8 17. b3 Qf6 18. Nc3 dxc3 19. Bxg7 Kxg7 20. Bg2 Nd4 21. Bxd5 c2+ 22. Ke1 c1=Q# 0-1
+
+[Event "?"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Ajedrez_nuevo/models/modelo_ajedrez_entrenado.h5"]
+[Black "aleatorio"]
+[Result "1-0"]
+
+1. a4 f6 2. e4 d5 3. exd5 Qd6 4. Nc3 Kf7 5. d4 Kg6 6. Qe2 b6 7. g3 c5 8. dxc6 e6 9. Bf4 Qd5 10. Nxd5 Bd7 11. cxd7 e5 12. dxe5 a6 13. O-O-O Nxd7 14. Ne3 fxe5 15. Rxd7 Ne7 16. Rxe7 Ra7 17. Rxa7 a5 18. c4 b5 19. axb5 Ba3 20. bxa3 e4 21. a4 Ra8 22. Rxa8 Kf7 23. Rxa5 Kg6 24. Ra6+ Kf7 25. Ra7+ Kf8 26. Rxg7 Ke8 27. Rb7 h6 28. Qd3 Kf8 29. Qd8# 1-0
+
+[Event "?"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "aleatorio"]
+[Black "Ajedrez_nuevo/models/modelo_ajedrez_entrenado.h5"]
+[Result "0-1"]
+
+1. f4 d5 2. e3 Nf6 3. c4 Nbd7 4. Ne2 Rg8 5. Nbc3 e5 6. Kf2 Ne4+ 7. Kg1 Nxc3 8. f5 Nxd1 9. a4 Nxe3 10. cxd5 Nc2 11. Kf2 Nf6 12. Kg3 Nxa1 13. Kh3 Nc2 14. Ng1 a5 15. d4 Bxf5+ 16. Kh4 c6 17. b4 Nxd5+ 18. Bg5 Bxb4 19. g4 Nxd4 20. Be7 Bxe7+ 21. g5 Bxg5+ 22. Kh5 Nf4# 0-1
+

@@ -1,0 +1,17 @@
+== 1. Simetria (posicion vs. su espejo) ==
+  posiciones analizadas:            500
+  correlacion eval vs eval(espejo): +0.286   (ideal: -1)
+  error relativo |e + e_espejo|:    1.764   (ideal: 0)
+  sesgo hacia blancas:              +0.0602   (ideal: 0)
+  dif. eval medio turno B - turno N:-0.0208
+  -> peores casos en simetria_peores.csv
+  Si la correlacion esta lejos de -1 o hay sesgo, prueben aumentar los datos de
+  entrenamiento con posiciones espejo (board.mirror()) y la etiqueta negada
+
+== 2. Mineria de errores (20 partidas vs. aleatorio, profundidad 1) ==
+  marcador del bot: 8 ganadas, 11 tablas, 1 perdidas
+  jugadas del bot: 1437  |  jugadas marcadas: 680 (47.3 por cada 100)
+    deja_mate_en_1: 13
+    pieza_colgada: 676
+  -> posiciones en errores_modelo.csv (sin etiquetas; usa --stockfish para agregarlas)
+  Las jugadas marcadas son CANDIDATAS: la heuristica es simple y puede equivocarse.

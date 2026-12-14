@@ -1,0 +1,281 @@
+==============================================================================
+[1/11] pruebas del motor
+$ tests/test_motor.py
+==============================================================================
+OK   posicion inicial: 782 entradas, 32 piezas, 4 enroques, turno blancas
+OK   orden de categorias y casillas (P..K, p..k; a1..h8)
+OK   captura al paso (modo fen y modo legal)
+OK   80 posiciones: finitas, una pieza por casilla, suma = piezas del tablero
+     attacked_white inicial = 22 (revisar contra la plataforma)
+OK   variables adicionales y su orden en el catalogo
+OK   alfa-beta da el mismo valor que minimax sin poda (profundidades 1 a 3)
+OK   encuentra el mate en una jugada (Ra8#)
+OK   partida completa sin errores (120 semijugadas, resultado *)
+
+Todas las pruebas pasaron.
+
+==============================================================================
+[2/11] pruebas del dataset
+$ tests/test_dataset_humano.py
+==============================================================================
+OK   784 columnas en el orden del dataset (position_id, tablero, cp, reglas)
+OK   la fila coincide con codificar() (el vector que recibe la red)
+OK   etiqueta por resultado: la formula de KNIME devuelve resultado * decaimiento^faltan
+OK   posiciones de una partida de 30 semijugadas: 30 sin terminales, con las que faltan
+OK   la posicion espejada intercambia colores y turno
+
+Todas las pruebas pasaron.
+
+==============================================================================
+[3/11] contrato: modelo_ajedrez_entrenado.h5
+$ tests/test_contrato_modelo.py --modelo Ajedrez_nuevo\models\modelo_ajedrez_entrenado.h5
+==============================================================================
+OK    el archivo existe  ->  C:\Users\carva\Desktop\lab3 data\Lab3_Data_science\Ajedrez_nuevo\models\modelo_ajedrez_entrenado.h5
+OK    extension .h5
+OK    tamano razonable  ->  7.14 MB
+OK    carga con load_model sin objetos personalizados
+OK    una sola entrada  ->  1 entradas
+OK    entrada con forma (B, N) y B variable  ->  (None, 782)
+OK    N = 782 + 0 extras = 782  ->  el modelo espera 782
+OK    entrada float32  ->  float32
+OK    capas habituales  ->  15 capas: ['Add', 'BatchNormalization', 'Concatenate', 'Dense', 'Dropout', 'InputLayer', 'Lambda']
+AVISO sin capas Lambda  ->  las Lambda suelen no cargarse en otra plataforma
+OK    salida (B,1) o (B,) y finita para B = 1, 2, 7, 64, 300
+OK    evaluar en lote da lo mismo que evaluar de a una  ->  diferencia maxima 5.36e-07
+OK    determinista (misma entrada, misma salida)
+OK    salida finita con entradas extremas
+      salida en 300 posiciones: min -0.9558  max +0.9933  media +0.0004  desv 0.4764
+OK    la salida varia entre posiciones (modelo no constante)
+
+Resumen: 0 fallas criticas, 1 avisos.
+
+==============================================================================
+[4/11] comportamiento: modelo_ajedrez_entrenado.h5
+$ tests/test_comportamiento_modelo.py --modelo Ajedrez_nuevo\models\modelo_ajedrez_entrenado.h5
+==============================================================================
+OK    A. quitar dama al negro > quitar dama al blanco (en >= 90%)  ->  100.0% de 200 posiciones
+OK    A. quitar torre al negro > quitar torre al blanco (en >= 90%)  ->  100.0% de 200 posiciones
+FALLA B. correlacion eval vs espejo <= -0.9  ->  correlacion -0.841 (ideal -1), error relativo 0.551 (ideal 0)
+      referencia: material a 2 semijugadas; 199 posiciones, 48809 pares distinguibles
+      coincidencia con la mejor jugada de la referencia: 49.7% (elegir al azar daria 9.6%)
+OK    C. pares de jugadas ordenados correctamente >= 60% (azar = 50%)  ->  62.5%
+
+Resumen: 3 pruebas OK, 1 con falla.
+
+==============================================================================
+[5/11] contrato: modelo_ajedrez_pro.h5
+$ tests/test_contrato_modelo.py --modelo Ajedrez_nuevo\models\modelo_ajedrez_pro.h5
+==============================================================================
+OK    el archivo existe  ->  C:\Users\carva\Desktop\lab3 data\Lab3_Data_science\Ajedrez_nuevo\models\modelo_ajedrez_pro.h5
+OK    extension .h5
+OK    tamano razonable  ->  2.41 MB
+OK    carga con load_model sin objetos personalizados
+OK    una sola entrada  ->  1 entradas
+OK    entrada con forma (B, N) y B variable  ->  (None, 782)
+OK    N = 782 + 0 extras = 782  ->  el modelo espera 782
+OK    entrada float32  ->  float32
+OK    capas habituales  ->  15 capas: ['Add', 'BatchNormalization', 'Concatenate', 'Dense', 'Dropout', 'InputLayer', 'Lambda']
+AVISO sin capas Lambda  ->  las Lambda suelen no cargarse en otra plataforma
+OK    salida (B,1) o (B,) y finita para B = 1, 2, 7, 64, 300
+OK    evaluar en lote da lo mismo que evaluar de a una  ->  diferencia maxima 5.96e-08
+OK    determinista (misma entrada, misma salida)
+OK    salida finita con entradas extremas
+      salida en 300 posiciones: min -0.1829  max +0.3381  media +0.0631  desv 0.0871
+OK    la salida varia entre posiciones (modelo no constante)
+
+Resumen: 0 fallas criticas, 1 avisos.
+
+==============================================================================
+[6/11] comportamiento: modelo_ajedrez_pro.h5
+$ tests/test_comportamiento_modelo.py --modelo Ajedrez_nuevo\models\modelo_ajedrez_pro.h5
+==============================================================================
+FALLA A. quitar dama al negro > quitar dama al blanco (en >= 90%)  ->  79.5% de 200 posiciones
+FALLA A. quitar torre al negro > quitar torre al blanco (en >= 90%)  ->  38.5% de 200 posiciones
+FALLA B. correlacion eval vs espejo <= -0.9  ->  correlacion +0.279 (ideal -1), error relativo 1.823 (ideal 0)
+      referencia: material a 2 semijugadas; 199 posiciones, 48809 pares distinguibles
+      coincidencia con la mejor jugada de la referencia: 10.6% (elegir al azar daria 9.6%)
+FALLA C. pares de jugadas ordenados correctamente >= 60% (azar = 50%)  ->  49.1%
+
+Resumen: 0 pruebas OK, 4 con falla.
+
+==============================================================================
+[7/11] diagnostico: modelo_ajedrez_entrenado.h5
+$ src/analizar_modelo.py --modelo Ajedrez_nuevo\models\modelo_ajedrez_entrenado.h5 --partidas 20 --salida salidas\analisis_modelo_ajedrez_entrenado
+==============================================================================
+== 1. Simetria (posicion vs. su espejo) ==
+  posiciones analizadas:            500
+  correlacion eval vs eval(espejo): -0.756   (ideal: -1)
+  error relativo |e + e_espejo|:    0.640   (ideal: 0)
+  sesgo hacia blancas:              +0.0071   (ideal: 0)
+  dif. eval medio turno B - turno N:-0.0496
+  -> peores casos en simetria_peores.csv
+  Si la correlacion esta lejos de -1 o hay sesgo, prueben aumentar los datos de
+  entrenamiento con posiciones espejo (board.mirror()) y la etiqueta negada
+
+== 2. Mineria de errores (20 partidas vs. aleatorio, profundidad 1) ==
+  partida 1/20: bot con blancas -> 1-0  (errores marcados hasta ahora: 14)
+  partida 2/20: bot con negras -> 0-1  (errores marcados hasta ahora: 23)
+  partida 3/20: bot con blancas -> 1-0  (errores marcados hasta ahora: 28)
+  partida 4/20: bot con negras -> 0-1  (errores marcados hasta ahora: 31)
+  partida 5/20: bot con blancas -> 1-0  (errores marcados hasta ahora: 36)
+  partida 6/20: bot con negras -> 0-1  (errores marcados hasta ahora: 44)
+  partida 7/20: bot con blancas -> 1-0  (errores marcados hasta ahora: 46)
+  partida 8/20: bot con negras -> 0-1  (errores marcados hasta ahora: 50)
+  partida 9/20: bot con blancas -> 1-0  (errores marcados hasta ahora: 54)
+  partida 10/20: bot con negras -> 1/2-1/2  (errores marcados hasta ahora: 63)
+  partida 11/20: bot con blancas -> 1/2-1/2  (errores marcados hasta ahora: 71)
+  partida 12/20: bot con negras -> 1/2-1/2  (errores marcados hasta ahora: 77)
+  partida 13/20: bot con blancas -> 1-0  (errores marcados hasta ahora: 77)
+  partida 14/20: bot con negras -> 0-1  (errores marcados hasta ahora: 84)
+  partida 15/20: bot con blancas -> 1-0  (errores marcados hasta ahora: 89)
+  partida 16/20: bot con negras -> 1/2-1/2  (errores marcados hasta ahora: 93)
+  partida 17/20: bot con blancas -> 1/2-1/2  (errores marcados hasta ahora: 108)
+  partida 18/20: bot con negras -> 0-1  (errores marcados hasta ahora: 112)
+  partida 19/20: bot con blancas -> 1/2-1/2  (errores marcados hasta ahora: 129)
+  partida 20/20: bot con negras -> 0-1  (errores marcados hasta ahora: 135)
+  marcador del bot: 14 ganadas, 6 tablas, 0 perdidas
+  jugadas del bot: 648  |  jugadas marcadas: 135 (20.8 por cada 100)
+    pieza_colgada: 135
+  -> posiciones en errores_modelo.csv (sin etiquetas; usa --stockfish para agregarlas)
+  Las jugadas marcadas son CANDIDATAS: la heuristica es simple y puede equivocarse.
+
+==============================================================================
+[8/11] 20 partidas vs aleatorio: modelo_ajedrez_entrenado.h5
+$ src/jugar_consola.py torneo --modelo Ajedrez_nuevo\models\modelo_ajedrez_entrenado.h5 --rival aleatorio --partidas 20
+==============================================================================
+Partida 1/20: bot con blancas -> 1/2-1/2  [99 semijugadas]  acumulado +0 =1 -0
+Partida 2/20: bot con negras -> 0-1  [28 semijugadas]  acumulado +1 =1 -0
+Partida 3/20: bot con blancas -> 1-0  [61 semijugadas]  acumulado +2 =1 -0
+Partida 4/20: bot con negras -> 0-1  [50 semijugadas]  acumulado +3 =1 -0
+Partida 5/20: bot con blancas -> 1-0  [17 semijugadas]  acumulado +4 =1 -0
+Partida 6/20: bot con negras -> 1/2-1/2  [78 semijugadas]  acumulado +4 =2 -0
+Partida 7/20: bot con blancas -> 1-0  [53 semijugadas]  acumulado +5 =2 -0
+Partida 8/20: bot con negras -> 0-1  [44 semijugadas]  acumulado +6 =2 -0
+Partida 9/20: bot con blancas -> 1-0  [57 semijugadas]  acumulado +7 =2 -0
+Partida 10/20: bot con negras -> 0-1  [44 semijugadas]  acumulado +8 =2 -0
+Partida 11/20: bot con blancas -> 1-0  [79 semijugadas]  acumulado +9 =2 -0
+Partida 12/20: bot con negras -> 0-1  [22 semijugadas]  acumulado +10 =2 -0
+Partida 13/20: bot con blancas -> 1-0  [81 semijugadas]  acumulado +11 =2 -0
+Partida 14/20: bot con negras -> 0-1  [92 semijugadas]  acumulado +12 =2 -0
+Partida 15/20: bot con blancas -> 1-0  [25 semijugadas]  acumulado +13 =2 -0
+Partida 16/20: bot con negras -> 1/2-1/2  [77 semijugadas]  acumulado +13 =3 -0
+Partida 17/20: bot con blancas -> 1/2-1/2  [149 semijugadas]  acumulado +13 =4 -0
+Partida 18/20: bot con negras -> 0-1  [38 semijugadas]  acumulado +14 =4 -0
+Partida 19/20: bot con blancas -> 1-0  [75 semijugadas]  acumulado +15 =4 -0
+Partida 20/20: bot con negras -> 0-1  [28 semijugadas]  acumulado +16 =4 -0
+
+Marcador del bot: 16 ganadas, 4 tablas, 0 perdidas (90.0% de los puntos)
+
+==============================================================================
+[9/11] diagnostico: modelo_ajedrez_pro.h5
+$ src/analizar_modelo.py --modelo Ajedrez_nuevo\models\modelo_ajedrez_pro.h5 --partidas 20 --salida salidas\analisis_modelo_ajedrez_pro
+==============================================================================
+== 1. Simetria (posicion vs. su espejo) ==
+  posiciones analizadas:            500
+  correlacion eval vs eval(espejo): +0.286   (ideal: -1)
+  error relativo |e + e_espejo|:    1.764   (ideal: 0)
+  sesgo hacia blancas:              +0.0602   (ideal: 0)
+  dif. eval medio turno B - turno N:-0.0208
+  -> peores casos en simetria_peores.csv
+  Si la correlacion esta lejos de -1 o hay sesgo, prueben aumentar los datos de
+  entrenamiento con posiciones espejo (board.mirror()) y la etiqueta negada
+
+== 2. Mineria de errores (20 partidas vs. aleatorio, profundidad 1) ==
+  partida 1/20: bot con blancas -> 1/2-1/2  (errores marcados hasta ahora: 59)
+  partida 2/20: bot con negras -> 1/2-1/2  (errores marcados hasta ahora: 98)
+  partida 3/20: bot con blancas -> 1-0  (errores marcados hasta ahora: 149)
+  partida 4/20: bot con negras -> 0-1  (errores marcados hasta ahora: 163)
+  partida 5/20: bot con blancas -> 1-0  (errores marcados hasta ahora: 175)
+  partida 6/20: bot con negras -> 0-1  (errores marcados hasta ahora: 185)
+  partida 7/20: bot con blancas -> 1/2-1/2  (errores marcados hasta ahora: 227)
+  partida 8/20: bot con negras -> 1/2-1/2  (errores marcados hasta ahora: 230)
+  partida 9/20: bot con blancas -> 1/2-1/2  (errores marcados hasta ahora: 285)
+  partida 10/20: bot con negras -> 1/2-1/2  (errores marcados hasta ahora: 336)
+  partida 11/20: bot con blancas -> 1-0  (errores marcados hasta ahora: 364)
+  partida 12/20: bot con negras -> 0-1  (errores marcados hasta ahora: 409)
+  partida 13/20: bot con blancas -> 1/2-1/2  (errores marcados hasta ahora: 439)
+  partida 14/20: bot con negras -> 1/2-1/2  (errores marcados hasta ahora: 483)
+  partida 15/20: bot con blancas -> 1/2-1/2  (errores marcados hasta ahora: 533)
+  partida 16/20: bot con negras -> 0-1  (errores marcados hasta ahora: 543)
+  partida 17/20: bot con blancas -> 1/2-1/2  (errores marcados hasta ahora: 580)
+  partida 18/20: bot con negras -> 0-1  (errores marcados hasta ahora: 621)
+  partida 19/20: bot con blancas -> 0-1  (errores marcados hasta ahora: 649)
+  partida 20/20: bot con negras -> 1/2-1/2  (errores marcados hasta ahora: 680)
+  marcador del bot: 8 ganadas, 11 tablas, 1 perdidas
+  jugadas del bot: 1437  |  jugadas marcadas: 680 (47.3 por cada 100)
+    deja_mate_en_1: 13
+    pieza_colgada: 676
+  -> posiciones en errores_modelo.csv (sin etiquetas; usa --stockfish para agregarlas)
+  Las jugadas marcadas son CANDIDATAS: la heuristica es simple y puede equivocarse.
+
+==============================================================================
+[10/11] 20 partidas vs aleatorio: modelo_ajedrez_pro.h5
+$ src/jugar_consola.py torneo --modelo Ajedrez_nuevo\models\modelo_ajedrez_pro.h5 --rival aleatorio --partidas 20
+==============================================================================
+Partida 1/20: bot con blancas -> 1-0  [87 semijugadas]  acumulado +1 =0 -0
+Partida 2/20: bot con negras -> 1/2-1/2  [200 semijugadas]  acumulado +1 =1 -0
+Partida 3/20: bot con blancas -> 1-0  [109 semijugadas]  acumulado +2 =1 -0
+Partida 4/20: bot con negras -> 0-1  [110 semijugadas]  acumulado +3 =1 -0
+Partida 5/20: bot con blancas -> 1-0  [89 semijugadas]  acumulado +4 =1 -0
+Partida 6/20: bot con negras -> 1/2-1/2  [200 semijugadas]  acumulado +4 =2 -0
+Partida 7/20: bot con blancas -> 1-0  [87 semijugadas]  acumulado +5 =2 -0
+Partida 8/20: bot con negras -> 1/2-1/2  [200 semijugadas]  acumulado +5 =3 -0
+Partida 9/20: bot con blancas -> 1/2-1/2  [200 semijugadas]  acumulado +5 =4 -0
+Partida 10/20: bot con negras -> 0-1  [134 semijugadas]  acumulado +6 =4 -0
+Partida 11/20: bot con blancas -> 1/2-1/2  [200 semijugadas]  acumulado +6 =5 -0
+Partida 12/20: bot con negras -> 1/2-1/2  [200 semijugadas]  acumulado +6 =6 -0
+Partida 13/20: bot con blancas -> 1/2-1/2  [177 semijugadas]  acumulado +6 =7 -0
+Partida 14/20: bot con negras -> 1/2-1/2  [200 semijugadas]  acumulado +6 =8 -0
+Partida 15/20: bot con blancas -> 1/2-1/2  [200 semijugadas]  acumulado +6 =9 -0
+Partida 16/20: bot con negras -> 0-1  [60 semijugadas]  acumulado +7 =9 -0
+Partida 17/20: bot con blancas -> 1-0  [91 semijugadas]  acumulado +8 =9 -0
+Partida 18/20: bot con negras -> 0-1  [126 semijugadas]  acumulado +9 =9 -0
+Partida 19/20: bot con blancas -> 1/2-1/2  [137 semijugadas]  acumulado +9 =10 -0
+Partida 20/20: bot con negras -> 0-1  [94 semijugadas]  acumulado +10 =10 -0
+
+Marcador del bot: 10 ganadas, 10 tablas, 0 perdidas (75.0% de los puntos)
+
+==============================================================================
+[11/11] duelo: modelo_ajedrez_entrenado.h5 vs modelo_ajedrez_pro.h5
+$ src/jugar_consola.py torneo --modelo Ajedrez_nuevo\models\modelo_ajedrez_entrenado.h5 --rival modelo --modelo-rival Ajedrez_nuevo\models\modelo_ajedrez_pro.h5 --partidas 20 --pgn salidas\duelo_modelos.pgn
+==============================================================================
+Partida 1/20: bot con blancas -> 1/2-1/2  [78 semijugadas]  acumulado +0 =1 -0
+Partida 2/20: bot con negras -> 1/2-1/2  [67 semijugadas]  acumulado +0 =2 -0
+Partida 3/20: bot con blancas -> 1-0  [45 semijugadas]  acumulado +1 =2 -0
+Partida 4/20: bot con negras -> 0-1  [46 semijugadas]  acumulado +2 =2 -0
+Partida 5/20: bot con blancas -> 1-0  [19 semijugadas]  acumulado +3 =2 -0
+Partida 6/20: bot con negras -> 0-1  [36 semijugadas]  acumulado +4 =2 -0
+Partida 7/20: bot con blancas -> 1/2-1/2  [104 semijugadas]  acumulado +4 =3 -0
+Partida 8/20: bot con negras -> 0-1  [44 semijugadas]  acumulado +5 =3 -0
+Partida 9/20: bot con blancas -> 1-0  [37 semijugadas]  acumulado +6 =3 -0
+Partida 10/20: bot con negras -> 0-1  [48 semijugadas]  acumulado +7 =3 -0
+Partida 11/20: bot con blancas -> 1-0  [21 semijugadas]  acumulado +8 =3 -0
+Partida 12/20: bot con negras -> 0-1  [72 semijugadas]  acumulado +9 =3 -0
+Partida 13/20: bot con blancas -> 1/2-1/2  [102 semijugadas]  acumulado +9 =4 -0
+Partida 14/20: bot con negras -> 0-1  [46 semijugadas]  acumulado +10 =4 -0
+Partida 15/20: bot con blancas -> 1/2-1/2  [105 semijugadas]  acumulado +10 =5 -0
+Partida 16/20: bot con negras -> 1/2-1/2  [82 semijugadas]  acumulado +10 =6 -0
+Partida 17/20: bot con blancas -> 1-0  [63 semijugadas]  acumulado +11 =6 -0
+Partida 18/20: bot con negras -> 0-1  [36 semijugadas]  acumulado +12 =6 -0
+Partida 19/20: bot con blancas -> 1-0  [25 semijugadas]  acumulado +13 =6 -0
+Partida 20/20: bot con negras -> 0-1  [48 semijugadas]  acumulado +14 =6 -0
+
+Marcador del bot: 14 ganadas, 6 tablas, 0 perdidas (85.0% de los puntos)
+
+==============================================================================
+RESUMEN
+==============================================================================
+OK     pruebas del motor  (5 s)
+OK     pruebas del dataset  (1 s)
+OK     contrato: modelo_ajedrez_entrenado.h5  (21 s)
+FALLA  comportamiento: modelo_ajedrez_entrenado.h5  (25 s)
+OK     contrato: modelo_ajedrez_pro.h5  (13 s)
+FALLA  comportamiento: modelo_ajedrez_pro.h5  (23 s)
+OK     diagnostico: modelo_ajedrez_entrenado.h5  (26 s)
+OK     20 partidas vs aleatorio: modelo_ajedrez_entrenado.h5  (21 s)
+OK     diagnostico: modelo_ajedrez_pro.h5  (43 s)
+OK     20 partidas vs aleatorio: modelo_ajedrez_pro.h5  (40 s)
+OK     duelo: modelo_ajedrez_entrenado.h5 vs modelo_ajedrez_pro.h5  (31 s)
+
+9 pasos OK, 2 con falla
+Registro completo en C:\Users\carva\Desktop\lab3 data\Lab3_Data_science\salidas\resultado_tests.txt
