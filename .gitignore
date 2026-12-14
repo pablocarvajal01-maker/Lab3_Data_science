@@ -1,0 +1,13 @@
+# Datasets generados: pesan cientos de MB o GB. Compartirlos por Drive/OneDrive, no por GitHub
+# (GitHub rechaza archivos de mas de 100 MB).
+# Dataset mas de 100MB
+chess_pro_782.csv 
+*.parquet
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Cache de Hugging Face
+.cache/
