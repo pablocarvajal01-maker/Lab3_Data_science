@@ -1,0 +1,8 @@
+# Archivos de prueba locales (Rol 2 - validación KNIME)
+data/test_knime_1000.csv
+
+# Caché de Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
