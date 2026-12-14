@@ -1,8 +1,7 @@
-#!/usr/bin/env python3
 """
 
 Interfaz de consola para probar el modelo entrenado (.h5) con el motor de
-motor_ajedrez.py
+motor_ajedrez.py.
 
 Ejemplos:
   # Jugar contra el bot (usa 'material' para probar sin modelo)
@@ -24,6 +23,7 @@ from __future__ import annotations
 
 import argparse
 import math
+import os
 import random
 import sys
 
@@ -43,33 +43,42 @@ def parsear_extras(texto: str):
     return tuple(t.strip() for t in texto.split(",") if t.strip())
 
 
-def dibujar(board: chess.Board, orientacion: bool, ascii_: bool) -> str:
-    """Tablero espaciado: celdas de 3 caracteres, sin bordes, casillas vacias
-    con un punto (claras) o en blanco (oscuras) y coordenadas a los lados."""
+BLANCA = "\033[1;97m"   # piezas blancas: blanco brillante
+NEGRA = "\033[1;93m"    # piezas negras: amarillo brillante
+RESET = "\033[0m"
+
+
+def dibujar(board: chess.Board, orientacion: bool, ascii_: bool, color: bool = True) -> str:
+    
     filas = range(7, -1, -1) if orientacion == chess.WHITE else range(8)
     cols = range(8) if orientacion == chess.WHITE else range(7, -1, -1)
+    ancho = 5
 
-    def simbolo(pieza: chess.Piece) -> str:
+    def simbolo(p: chess.Piece) -> str:
         if ascii_:
-            return pieza.symbol()
-        s = pieza.unicode_symbol()
-        # el peon negro (U+265F) sale como emoji de colores se fuerza modo texto
-        return s + "︎" if pieza.piece_type == chess.PAWN else s
+            s = p.symbol()
+        else:
+            s = chess.Piece(p.piece_type, chess.WHITE).unicode_symbol()
+        if color:
+            s = (BLANCA if p.color == chess.WHITE else NEGRA) + s + RESET
+        return s
 
-    lineas = [""]
-    for r in filas:
+    def borde(izq: str, med: str, der: str) -> str:
+        return "   " + izq + med.join(["\u2500" * ancho] * 8) + der
+
+    lineas = [borde("\u250c", "\u252c", "\u2510")]
+    for i, r in enumerate(filas):
         celdas = []
         for c in cols:
-            sq = chess.square(c, r)
-            p = board.piece_at(sq)
+            p = board.piece_at(chess.square(c, r))
             if p:
-                celdas.append(f" {simbolo(p)} ")
+                s = simbolo(p)
             else:
-                celdas.append(" . " if (c + r) % 2 == 1 else "   ")
-        lineas.append(f"{r + 1}  " + "".join(celdas))
-        lineas.append("")
-    etiquetas = "".join(f" {chess.FILE_NAMES[c]} " for c in cols)
-    lineas.append("   " + etiquetas)
+                s = "\u00b7" if (c + r) % 2 == 1 else " "
+            celdas.append(" " * 2 + s + " " * 2)
+        lineas.append(f" {r + 1} \u2502" + "\u2502".join(celdas) + "\u2502")
+        lineas.append(borde("\u251c", "\u253c", "\u2524") if i < 7 else borde("\u2514", "\u2534", "\u2518"))
+    lineas.append("    " + "".join(f"  {chess.FILE_NAMES[c]}   " for c in cols))
     return "\n".join(lineas)
 
 
@@ -111,7 +120,7 @@ def cmd_jugar(args) -> None:
     board = chess.Board()
     while not board.is_game_over(claim_draw=True):
         print()
-        print(dibujar(board, humano, args.ascii))
+        print(dibujar(board, humano, args.ascii, not args.sin_color))
         if board.turn == humano:
             m = pedir_jugada(board)
             if m is None:
@@ -127,7 +136,7 @@ def cmd_jugar(args) -> None:
             )
         board.push(m)
     print()
-    print(dibujar(board, humano, args.ascii))
+    print(dibujar(board, humano, args.ascii, not args.sin_color))
     print("Resultado:", texto_resultado(board))
 
 
@@ -135,7 +144,7 @@ def cmd_jugar(args) -> None:
 def jugar_partida(mover_blancas, mover_negras, rng: random.Random,
                   apertura_aleatoria: int = 0, max_plies: int = 200):
     """Devuelve (tablero_final, resultado). Las primeras `apertura_aleatoria`
-    semijugadas se eligen al azar para que las partidas no sean todas iguales"""
+    semijugadas se eligen al azar para que las partidas no sean todas iguales."""
     board = chess.Board()
     while not board.is_game_over(claim_draw=True) and len(board.move_stack) < max_plies:
         if len(board.move_stack) < apertura_aleatoria:
@@ -237,6 +246,8 @@ def cmd_elo(args) -> None:
 
 
 def main() -> None:
+    if os.name == "nt":
+        os.system("")  # activa los colores ANSI en la consola de Windows
     try:
         sys.stdout.reconfigure(encoding="utf-8")  # tablero Unicode en consolas de Windows
     except Exception:
@@ -249,7 +260,8 @@ def main() -> None:
     j.add_argument("--color", choices=["blancas", "negras"], default="blancas", help="tu color")
     j.add_argument("--profundidad", type=int, default=2)
     j.add_argument("--tiempo", type=float, default=None, help="segundos maximos por jugada")
-    j.add_argument("--ascii", action="store_true", help="dibujar el tablero en ASCII")
+    j.add_argument("--ascii", action="store_true", help="piezas como letras (P, n, ...) en vez de simbolos")
+    j.add_argument("--sin-color", action="store_true", help="sin colores (si tu consola no los soporta)")
     j.set_defaults(func=cmd_jugar)
 
     t = sub.add_parser("torneo", help="el bot contra un jugador aleatorio u otro modelo")

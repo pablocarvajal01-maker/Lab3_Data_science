@@ -134,12 +134,46 @@ def codificar(board: chess.Board, extras: Iterable[str] = (), ep_modo: str = "le
 
 
 # Evaluador red neuronal con cache y evaluacion por lotes
+def _cargar_sin_lambda(keras, ruta: str):
+    """Carga un .h5 cuyas capas Lambda (cortes de columnas) estan guardadas como
+    bytecode de otra version de Python: las sustituye por una capa equivalente
+    (las Lambda no tienen pesos, asi que el resultado es identico)."""
+
+    class CorteColumnas(keras.layers.Layer):
+        def __init__(self, inicio=0, fin=None, **kw):
+            super().__init__(**kw)
+            self.inicio, self.fin = inicio, fin
+
+        def call(self, x):
+            return x[:, self.inicio:self.fin]
+
+        def compute_output_shape(self, s):
+            return (s[0], self.fin - self.inicio)
+
+        def get_config(self):
+            return {**super().get_config(), "inicio": self.inicio, "fin": self.fin}
+
+        @classmethod
+        def from_config(cls, config):
+            n = int(config["output_shape"][0])
+            nombre = config.get("name", "")
+            # split_tablero = primeras n columnas; split_reglas = ultimas n columnas
+            inicio, fin = (0, n) if "tablero" in nombre else (N_BASE - n, N_BASE)
+            return cls(inicio, fin, name=nombre, trainable=False)
+
+    return keras.models.load_model(ruta, compile=False, custom_objects={"Lambda": CorteColumnas})
+
+
 def cargar_modelo_keras(ruta: str):
     try:
-        from tensorflow import keras  
+        from tensorflow import keras
     except ImportError:
-        import keras  
-    return keras.models.load_model(ruta, compile=False)
+        import keras
+    try:
+        return keras.models.load_model(ruta, compile=False, safe_mode=False)
+    except Exception:
+        # tipico: EOFError en marshal.loads (Lambda guardada con otra version de Python)
+        return _cargar_sin_lambda(keras, ruta)
 
 
 def _predictor_keras(modelo) -> Callable[[np.ndarray], np.ndarray]:
