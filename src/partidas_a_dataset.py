@@ -32,8 +32,12 @@ from __future__ import annotations
 import argparse
 import csv
 import math
+import multiprocessing as mp
 import os
+import signal
+import sqlite3
 import sys
+import time
 
 import chess
 import chess.engine
@@ -62,9 +66,72 @@ def cp_desde_resultado(resultado: str, faltan: int, decaimiento: float) -> int:
     return int(round(max(-CP_MAX, min(CP_MAX, cp))))
 
 
-def cp_stockfish(sf, board: chess.Board, tiempo: float) -> int:
-    info = sf.analyse(board, chess.engine.Limit(time=tiempo))
-    return int(info["score"].white().score(mate_score=CP_MATE))
+# cache en disco pa no perder avance, si se cae corre el mismo comando y sigue
+def abrir_cache() -> sqlite3.Connection:
+    db = sqlite3.connect(os.path.join(RAIZ, "cache_sf.db"), isolation_level=None)
+    db.execute("PRAGMA synchronous=OFF")  # escribe mas rapido
+    db.execute("CREATE TABLE IF NOT EXISTS ev (pos TEXT PRIMARY KEY, cp INTEGER)")
+    return db
+
+
+# cada proceso tiene su propio Stockfish
+_sf = None
+_ruta_sf = None
+_profundidad = None
+TOPE_SEG = 10  # corte de seguridad pa que no se quede pegado
+
+
+def abrir_stockfish(ruta: str) -> chess.engine.SimpleEngine:
+    # setpgrp evita que el Ctrl+C le llegue directo al motor
+    sf = chess.engine.SimpleEngine.popen_uci(ruta, timeout=60, setpgrp=True)
+    sf.configure({"Threads": 1})  # un hilo por motor, el paralelo lo dan los procesos
+    return sf
+
+
+def iniciar_proceso(ruta: str, profundidad: int) -> None:
+    global _sf, _ruta_sf, _profundidad
+    signal.signal(signal.SIGINT, signal.SIG_IGN)  # el Ctrl+C lo maneja el principal
+    _ruta_sf, _profundidad = ruta, profundidad
+    _sf = abrir_stockfish(ruta)
+
+
+def cp_stockfish(tarea):
+    global _sf
+    epd, board = tarea
+    limite = chess.engine.Limit(depth=_profundidad, time=TOPE_SEG)
+    try:
+        info = _sf.analyse(board, limite)
+    except (TimeoutError, chess.engine.EngineError):
+        # si el motor falla se abre otro y se reintenta una vez
+        _sf.close()
+        _sf = abrir_stockfish(_ruta_sf)
+        info = _sf.analyse(board, limite)
+    return epd, int(info["score"].white().score(mate_score=CP_MATE))
+
+
+def etiquetar(vistas: dict, ruta: str, profundidad: int, procesos: int) -> None:
+    """pone el cp de Stockfish en cada posicion, usando el cache y varios procesos"""
+    db = abrir_cache()
+    pendientes = []
+    for epd, reg in vistas.items():
+        guardado = db.execute("SELECT cp FROM ev WHERE pos = ?", (f"{epd} d{profundidad}",)).fetchone()
+        if guardado:
+            reg[1] = [guardado[0]]
+        else:
+            pendientes.append((epd, reg[0]))
+    print(f"en cache: {len(vistas) - len(pendientes)}  |  por evaluar: {len(pendientes)}  |  procesos: {procesos}")
+    if pendientes:
+        abrir_stockfish(ruta).quit()  # falla al tiro si la ruta esta mala
+        t0 = time.perf_counter()
+        with mp.Pool(procesos, iniciar_proceso, (ruta, profundidad)) as pool:
+            resultados = pool.imap_unordered(cp_stockfish, pendientes, chunksize=20)
+            for i, (epd, cp) in enumerate(resultados, start=1):
+                vistas[epd][1] = [cp]
+                db.execute("INSERT OR REPLACE INTO ev VALUES (?, ?)", (f"{epd} d{profundidad}", cp))
+                if i % 500 == 0:
+                    faltan = (time.perf_counter() - t0) / i * (len(pendientes) - i)
+                    print(f"  etiquetadas {i}/{len(pendientes)}  |  quedan aprox {faltan / 60:.0f} min")
+    db.close()
 
 
 # Filas del CSV
@@ -99,7 +166,9 @@ def main() -> None:
     ap = argparse.ArgumentParser(description="Convierte partidas PGN en filas de entrenamiento")
     ap.add_argument("pgn", nargs="+", help="uno o mas archivos PGN")
     ap.add_argument("--stockfish", default=None, help="ruta a Stockfish para etiquetar con cp")
-    ap.add_argument("--tiempo-sf", type=float, default=0.1, help="segundos por posicion")
+    ap.add_argument("--profundidad", type=int, default=10, help="profundidad de Stockfish")
+    ap.add_argument("--procesos", type=int, default=max(1, (os.cpu_count() or 2) - 1),
+                    help="cuantos Stockfish en paralelo")
     ap.add_argument("--decaimiento", type=float, default=0.98, help="solo sin Stockfish")
     ap.add_argument("--espejo", action="store_true", help="agrega tambien cada posicion espejada (cp negado)")
     ap.add_argument("--ep-modo", choices=["legal", "fen"], default="legal")
@@ -136,14 +205,7 @@ def main() -> None:
         sys.exit("No hay posiciones para convertir")
 
     if args.stockfish:
-        sf = chess.engine.SimpleEngine.popen_uci(args.stockfish)
-        try:
-            for i, reg in enumerate(vistas.values(), start=1):
-                reg[1] = [cp_stockfish(sf, reg[0], args.tiempo_sf)]
-                if i % 100 == 0:
-                    print(f"  etiquetadas {i}/{len(vistas)}")
-        finally:
-            sf.quit()
+        etiquetar(vistas, args.stockfish, args.profundidad, args.procesos)
 
     pares = [(b, int(round(sum(cps) / len(cps)))) for b, cps in vistas.values()]
     if args.espejo:
