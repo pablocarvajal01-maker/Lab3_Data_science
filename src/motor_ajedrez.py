@@ -11,12 +11,13 @@ Convenciones (las mismas de la guia del laboratorio):
   * Si el modelo se entreno con variables adicionales del catalogo, se anaden
     dspues de las 782 en el orden del catalogo y omitiendo las no usadas
   * La evaluacion se interpreta siempre desde las blancas: mayor = mejor para blancas
-    Las blancas maximizan y las negras minimizan.
+    Las blancas maximizan y las negras minimizan
 
 """
 from __future__ import annotations
 
 import time
+import warnings
 from dataclasses import dataclass
 from typing import Callable, Iterable, List, Optional, Sequence, Tuple
 
@@ -135,11 +136,9 @@ def codificar(board: chess.Board, extras: Iterable[str] = (), ep_modo: str = "le
 
 # Evaluador red neuronal con cache y evaluacion por lotes
 def _cargar_sin_lambda(keras, ruta: str):
-    """Carga un .h5 cuyas capas Lambda (cortes de columnas) estan guardadas como
-    bytecode de otra version de Python: las sustituye por una capa equivalente
-    (las Lambda no tienen pesos, asi que el resultado es identico)."""
-
-    class CorteColumnas(keras.layers.Layer):
+    # reemplaza las capas Lambda (cortes de columnas) cuando su bytecode viene de otra version de python
+    # no tienen pesos, asi que las predicciones quedan identicas
+    class Lambda(keras.layers.Layer):  # se llama Lambda para que test_contrato_modelo la siga avisando
         def __init__(self, inicio=0, fin=None, **kw):
             super().__init__(**kw)
             self.inicio, self.fin = inicio, fin
@@ -157,22 +156,25 @@ def _cargar_sin_lambda(keras, ruta: str):
         def from_config(cls, config):
             n = int(config["output_shape"][0])
             nombre = config.get("name", "")
-            # split_tablero = primeras n columnas; split_reglas = ultimas n columnas
+            # split_tablero = primeras n columnas, split_reglas = ultimas n columnas
             inicio, fin = (0, n) if "tablero" in nombre else (N_BASE - n, N_BASE)
             return cls(inicio, fin, name=nombre, trainable=False)
 
-    return keras.models.load_model(ruta, compile=False, custom_objects={"Lambda": CorteColumnas})
+    return keras.models.load_model(ruta, compile=False, custom_objects={"Lambda": Lambda})
 
 
 def cargar_modelo_keras(ruta: str):
+    # keras avisa en cada llamada que recibe un tensor y no una lista, no afecta el resultado
+    warnings.filterwarnings("ignore", message="The structure of .inputs. doesn't match")
     try:
-        from tensorflow import keras
+        from tensorflow import keras  
     except ImportError:
-        import keras
+        import keras  
     try:
+        # el modelo trae capas Lambda, se cargan con safe_mode=False porque el .h5 es de confianza
         return keras.models.load_model(ruta, compile=False, safe_mode=False)
     except Exception:
-        # tipico: EOFError en marshal.loads (Lambda guardada con otra version de Python)
+        # tipico: EOFError en marshal.loads (Lambda guardada con otra version de python)
         return _cargar_sin_lambda(keras, ruta)
 
 
@@ -454,6 +456,20 @@ class Motor:
         blancas toman el mayor valor y las negras el menor; un mate inmediato
         prevalece sobre la red"""
         return self.elegir_jugada(board, profundidad=1).jugada
+
+
+def posiciones_aleatorias(n: int, rng, min_plies: int = 4, max_plies: int = 80) -> List[chess.Board]:
+    """n posiciones no terminales (con al menos 2 jugadas legales) alcanzadas
+    jugando al azar, rng es un random.Random (para que sea reproducible)"""
+    salida: List[chess.Board] = []
+    while len(salida) < n:
+        b = chess.Board()
+        objetivo = rng.randint(min_plies, max_plies)
+        while len(b.move_stack) < objetivo and not b.is_game_over(claim_draw=False):
+            b.push(rng.choice(list(b.legal_moves)))
+        if not b.is_game_over(claim_draw=False) and b.legal_moves.count() >= 2:
+            salida.append(b)
+    return salida
 
 
 def cargar_motor(ruta_modelo: str, extras: Iterable[str] = (), ep_modo: str = "legal") -> Motor:

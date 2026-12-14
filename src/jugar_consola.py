@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 """
 
 Interfaz de consola para probar el modelo entrenado (.h5) con el motor de
@@ -32,6 +33,9 @@ import chess.pgn
 
 from motor_ajedrez import CATALOGO, cargar_motor
 
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PGN_HUMANO = os.path.join(RAIZ, "data", "partidas_humano.pgn")
+
 
 # Utilidades
 def parsear_extras(texto: str):
@@ -49,7 +53,9 @@ RESET = "\033[0m"
 
 
 def dibujar(board: chess.Board, orientacion: bool, ascii_: bool, color: bool = True) -> str:
-    
+    """Tablero con celdas amplias (5 de ancho). Todas las piezas usan el mismo
+    simbolo (contorno) y el bando se distingue por color; asi se evita el peon
+    negro Unicode que Windows dibuja como emoji."""
     filas = range(7, -1, -1) if orientacion == chess.WHITE else range(8)
     cols = range(8) if orientacion == chess.WHITE else range(7, -1, -1)
     ancho = 5
@@ -91,6 +97,7 @@ def guardar_pgn(ruta: str, board: chess.Board, blancas: str, negras: str, result
     juego.headers["White"] = blancas
     juego.headers["Black"] = negras
     juego.headers["Result"] = resultado
+    os.makedirs(os.path.dirname(os.path.abspath(ruta)), exist_ok=True)
     with open(ruta, "a", encoding="utf-8") as f:
         print(juego, file=f, end="\n\n")
 
@@ -114,6 +121,17 @@ def pedir_jugada(board: chess.Board):
         print("Jugada no valida. Prueba con notacion SAN (Nf3) o UCI (g1f3)")
 
 
+def guardar_humano(args, board: chess.Board, humano: bool, resultado: str) -> None:
+    # guarda la partida para reentrenar despues (ver partidas_a_dataset.py)
+    if args.sin_guardar or not board.move_stack:
+        return
+    bot = f"Bot ({os.path.basename(args.modelo)})"
+    blancas, negras = ("Humano", bot) if humano == chess.WHITE else (bot, "Humano")
+    guardar_pgn(args.pgn, board, blancas, negras, resultado)
+    print(f"Partida guardada en {args.pgn}")
+    print(f"Para reentrenar: python src/partidas_a_dataset.py {args.pgn} --stockfish RUTA_STOCKFISH")
+
+
 def cmd_jugar(args) -> None:
     motor = cargar_motor(args.modelo, parsear_extras(args.extras), args.ep_modo)
     humano = chess.WHITE if args.color == "blancas" else chess.BLACK
@@ -125,6 +143,7 @@ def cmd_jugar(args) -> None:
             m = pedir_jugada(board)
             if m is None:
                 print("Partida abandonada.")
+                guardar_humano(args, board, humano, "*")
                 return
             print(f"Tu jugada: {board.san(m)}")
         else:
@@ -138,6 +157,7 @@ def cmd_jugar(args) -> None:
     print()
     print(dibujar(board, humano, args.ascii, not args.sin_color))
     print("Resultado:", texto_resultado(board))
+    guardar_humano(args, board, humano, texto_resultado(board))
 
 
 # Partidas automaticas
@@ -262,6 +282,8 @@ def main() -> None:
     j.add_argument("--tiempo", type=float, default=None, help="segundos maximos por jugada")
     j.add_argument("--ascii", action="store_true", help="piezas como letras (P, n, ...) en vez de simbolos")
     j.add_argument("--sin-color", action="store_true", help="sin colores (si tu consola no los soporta)")
+    j.add_argument("--pgn", default=PGN_HUMANO, help="archivo donde guardar la partida para reentrenar")
+    j.add_argument("--sin-guardar", action="store_true", help="no guardar la partida")
     j.set_defaults(func=cmd_jugar)
 
     t = sub.add_parser("torneo", help="el bot contra un jugador aleatorio u otro modelo")
