@@ -11,3 +11,5 @@ __pycache__/
 
 # Cache de Hugging Face
 .cache/
+**/cache_datos.npz
+**/pesos.npz
